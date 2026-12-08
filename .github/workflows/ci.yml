@@ -1,7 +1,25 @@
 name: CI
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+    inputs:
+      recovery_head_sha:
+        description: Optional recovery verification head SHA
+        required: false
+        type: string
+      recovery_incident_id:
+        description: Optional self-heal incident ID
+        required: false
+        type: string
+      recovery_workflow_run_id:
+        description: Optional triggering self-heal run ID
+        required: false
+        type: string
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -10,8 +28,10 @@ jobs:
       matrix:
         python: ["3.11", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.13.7"
           python-version: ${{ matrix.python }}

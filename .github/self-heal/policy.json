@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "service": "beanie",
+  "autonomy_mode": "pr-only",
+  "max_files": 4,
+  "max_file_bytes": 131072,
+  "max_proposal_bytes": 262144,
+  "allowed_paths": [
+    "src/beanie_ledger/*.py",
+    "src/beanie_ledger/templates/*.html",
+    "src/beanie_ledger/static/*.js",
+    "src/beanie_ledger/static/*.css",
+    "tests/test_*.py"
+  ],
+  "forbidden_paths": [
+    "src/beanie_ledger/static/tabler*",
+    "examples/**",
+    "pyproject.toml",
+    "uv.lock",
+    ".github/**"
+  ],
+  "require_new_test_patterns": [
+    "tests/test_*.py"
+  ],
+  "non_code_error_patterns": [
+    {
+      "name": "ci_or_registry_outage",
+      "pattern": "(?i)(HTTP 401|HTTP 403|HTTP 429|HTTP 50[0234]|PyPI.*unavailable|ReadTimeout|ConnectTimeout|Name or service not known)",
+      "reason": "Transient CI environment or package registry outage."
+    }
+  ],
+  "verify_workflow": "ci.yml",
+  "verify_required_jobs": [
+    "build (3.11)",
+    "build (3.12)",
+    "build (3.13)"
+  ],
+  "deploy_adapter": "none",
+  "cooldown_hours": 12,
+  "max_attempts_per_fingerprint": 1,
+  "prefer_distinct_reviewer_provider": true,
+  "repair_chain": [
+    "agy_remote",
+    "deepseek:deepseek-reasoner"
+  ],
+  "review_chain": [
+    "deepseek:deepseek-reasoner",
+    "agy_remote"
+  ]
+}
